@@ -77,6 +77,7 @@ async function start() {
   if (renderer.getErrors().length) throw Error(renderer.getErrors().join(' '));
   const navigate = enableNavigation(camera);
   let last = 0, clock = 16, windowStart = 0, samples = 0, fps = 0;
+  let stableWindows = 0, lastReduction = -Infinity;
   function tick(now) {
     requestAnimationFrame(tick);
     const dt = Math.min(0.08, (now - (last || now)) / 1000);
@@ -86,11 +87,20 @@ async function start() {
     camera.update(dt);
     clock += dt;
     renderer.render(clock);
-    if (!windowStart) windowStart = now;
+    if (!windowStart) { windowStart = now; return; }
     if (++samples >= 50) {
       fps = samples * 1000 / (now - windowStart);
-      if (fps < 54) renderer.pixelBudget = Math.max(170000, renderer.pixelBudget * 0.78);
-      else if (fps > 65) renderer.pixelBudget = Math.min(1900000, renderer.pixelBudget * 1.09);
+      if (fps < 54) {
+        renderer.pixelBudget = Math.max(170000, renderer.pixelBudget * 0.78);
+        stableWindows = 0;
+        lastReduction = now;
+      } else {
+        stableWindows = fps > 58 ? stableWindows + 1 : 0;
+        if (stableWindows >= 6 && now - lastReduction > 8000) {
+          renderer.pixelBudget = Math.min(1900000, renderer.pixelBudget * 1.08);
+          stableWindows = 0;
+        }
+      }
       samples = 0;
       windowStart = now;
     }
