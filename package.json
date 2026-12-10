@@ -1,0 +1,13 @@
+{
+  "name": "tidal-marsh",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "vite build --outDir docs",
+    "dev": "vite"
+  },
+  "type": "module",
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

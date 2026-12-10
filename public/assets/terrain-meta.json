@@ -1,0 +1,210 @@
+{
+  "N": 512,
+  "worldSizeM": 450,
+  "heightScaleM": 14,
+  "recommendedLowTide": 0.14,
+  "recommendedHighTide": 0.36,
+  "initialTide": 0.14,
+  "tidalMouthUV": [
+    0.38,
+    0.94
+  ],
+  "tidalMouthHalfSpanU": 0.12,
+  "creekForkUV": [
+    0.44,
+    0.5
+  ],
+  "leveeCutUV": [
+    0.595,
+    0.59
+  ],
+  "leveeCutSegmentUV": [
+    [
+      0.4611,
+      0.5727
+    ],
+    [
+      0.6793,
+      0.6009
+    ]
+  ],
+  "leveeCutHalfWidthUV": 0.028,
+  "leveeCrestSamplesUV": [
+    [
+      0.91,
+      0.42
+    ],
+    [
+      0.87,
+      0.41
+    ],
+    [
+      0.83,
+      0.4
+    ],
+    [
+      0.775,
+      0.4
+    ],
+    [
+      0.72,
+      0.4
+    ],
+    [
+      0.675,
+      0.42
+    ],
+    [
+      0.63,
+      0.44
+    ],
+    [
+      0.6125,
+      0.475
+    ],
+    [
+      0.595,
+      0.51
+    ],
+    [
+      0.595,
+      0.55
+    ],
+    [
+      0.595,
+      0.59
+    ],
+    [
+      0.5975,
+      0.63
+    ],
+    [
+      0.6,
+      0.67
+    ],
+    [
+      0.62,
+      0.715
+    ],
+    [
+      0.64,
+      0.76
+    ],
+    [
+      0.685,
+      0.785
+    ],
+    [
+      0.73,
+      0.81
+    ],
+    [
+      0.785,
+      0.81
+    ],
+    [
+      0.84,
+      0.81
+    ],
+    [
+      0.88,
+      0.795
+    ],
+    [
+      0.92,
+      0.78
+    ]
+  ],
+  "lowFieldProbeUV": [
+    0.75,
+    0.61
+  ],
+  "reedViewTargetUV": [
+    0.32,
+    0.48
+  ],
+  "textureContract": {
+    "worldMapping": "worldX=(u-0.5)*worldSizeM, worldZ=(v-0.5)*worldSizeM, worldY=normHeight*heightScaleM",
+    "height_water": "RGBA8 (R=hHi, G=hLo, B=waterMask, A=255)",
+    "derived_maps": "RGBA8 (R=wear, G=deposit, B=flow, A=255)",
+    "habitat_ao": "RGBA8 (R=reedMask, G=leveeMask, B=ao, A=255)",
+    "normals_baked": "RGBA8 world-space normals (R=nx, G=ny, B=nz, A=255)",
+    "height16": "16-bit grayscale PNG"
+  },
+  "preConditioningDiagnostics": {
+    "creekMinHeight": 0,
+    "creekMeanHeight": 0.0934,
+    "creekWaterDepthAtLowTide": 0.0842,
+    "creekWaterDepthAtHighTide": 0.3042,
+    "leveeMinCrestHeight": 0.7594,
+    "lowFieldMinHeight": 0.7217,
+    "lowFieldMeanHeight": 0.9093,
+    "lowFieldMaxHeight": 0.9987,
+    "lowFieldFloodedAtHighTide": false,
+    "lowFieldWaterDepthAtHighTide": 0,
+    "lowFieldFloodedAfterCut": false,
+    "lowFieldWaterDepthAfterCut": 0,
+    "floodedFractionAtHighTide": 0.2383
+  },
+  "postConditioningDiagnostics": {
+    "creekMinHeight": 0.0009,
+    "creekMeanHeight": 0.0974,
+    "creekWaterDepthAtLowTide": 0.0808,
+    "creekWaterDepthAtHighTide": 0.3008,
+    "leveeMinCrestHeight": 0.5508,
+    "lowFieldMinHeight": 0.1861,
+    "lowFieldMeanHeight": 0.3087,
+    "lowFieldMaxHeight": 0.5223,
+    "lowFieldFloodedAtHighTide": false,
+    "lowFieldWaterDepthAtHighTide": 0,
+    "lowFieldFloodedAfterCut": true,
+    "lowFieldWaterDepthAfterCut": 0.1365,
+    "floodedFractionAtHighTide": 0.16755,
+    "conditioned": true,
+    "conditioningActions": [
+      "slumped_low_field_basin_with_swales",
+      "reed_bench_high_tide_clearance",
+      "domain_warped_natural_levee_crest"
+    ]
+  },
+  "pipelineDiagnostics": {
+    "sourceDimensions": {
+      "aerial": [
+        2048,
+        2048
+      ],
+      "metricDepth": [
+        2048,
+        2048
+      ],
+      "surfaceNormals": [
+        2048,
+        2048
+      ],
+      "waterMask": [
+        2048,
+        2048
+      ]
+    },
+    "depthOnLegendPct": 99.96,
+    "depthFromHuePct": 0.04,
+    "depthUnreadablePct": 0,
+    "depthCodesUsed": 1366,
+    "normalSign": [
+      1,
+      1
+    ],
+    "normalSignCorr": [
+      0.639,
+      0.55
+    ],
+    "transferPositiveBands": 0.917,
+    "depthNormalAgreement": 0.819,
+    "detailScale": 0.02178,
+    "detailStdPctOfRelief": 4.48,
+    "waterMaskCoveragePct": 9.25,
+    "slopeMedianDeg": 2.1,
+    "slopeP95Deg": 14.5,
+    "manifestSeed": null
+  }
+}
