@@ -109,7 +109,7 @@ export class MarshRenderer {
     this.windStrength = 0.55;
     this.windDir = [0.86, 0.51];
     this.exposure = 1.22;
-    this.pixelBudget = 1152000;
+    this.pixelBudget = 360000;
     this.debugMode = 0;
     this.frameCount = 0;
 
